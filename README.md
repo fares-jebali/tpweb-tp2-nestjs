@@ -1,6 +1,6 @@
 # TP2 NestJS
 
-Suite du [TP1](https://github.com/faressjebali/tpweb-tp1-nestjs) : ce projet part de l'API Todo du TP1.
+Suite du [TP1](https://github.com/fares-jebali/tpweb-tp1-nestjs) : ce projet part de l'API Todo du TP1.
 
 Énoncés : [`docs/enonce-tp1.pdf`](docs/enonce-tp1.pdf), [`docs/enonce-tp2.pdf`](docs/enonce-tp2.pdf)
 et [`docs/enonce-tp2-v2.pdf`](docs/enonce-tp2-v2.pdf).
