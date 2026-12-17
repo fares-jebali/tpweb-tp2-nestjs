@@ -5,8 +5,8 @@ Suite du [TP1](https://github.com/fares-jebali/tpweb-tp1-nestjs) : ce projet par
 Énoncés : [`docs/enonce-tp1.pdf`](docs/enonce-tp1.pdf), [`docs/enonce-tp2.pdf`](docs/enonce-tp2.pdf)
 et [`docs/enonce-tp2-v2.pdf`](docs/enonce-tp2-v2.pdf).
 
-> **Branche `auth`** : authentification et autorisation (Passport + JWT), créée à partir
-> de `master`. Le middleware `auth-user` y est désactivé. Voir [Authentification](#authentification-branche-auth).
+> **Authentification** : `master` utilise Passport + JWT (branche `auth`, fusionnée). Le middleware
+> `auth-user` du TP2 reste dans le code mais est désactivé. Voir [Authentification](#authentification).
 
 ## Contenu
 
@@ -15,10 +15,10 @@ et [`docs/enonce-tp2-v2.pdf`](docs/enonce-tp2-v2.pdf).
 - **v1** (`/v1/todos`) : stockage en mémoire, id = uuid.
 - **v2** (`/v2/todos`) : persistance MySQL via TypeORM, id auto-incrémenté.
 
-### Middleware d'authentification (TP2)
+### Middleware d'authentification (TP2, désactivé depuis)
 
-`AuthMiddleware` (`src/common/middlewares`) est appliqué au contrôleur Todo de la
-partie persistance (`/v2/todos`) :
+`AuthMiddleware` (`src/common/middlewares`) était appliqué au contrôleur Todo de la
+partie persistance (`/v2/todos`), avant d'être remplacé par `JwtAuthGuard` :
 
 - il lit le token JWT du header `auth-user`, le vérifie avec `JWT_SECRET` et en extrait `userId` ;
 - `userId` est injecté dans la requête (`req.userId`), récupéré dans le contrôleur avec le décorateur `@UserId()` ;
@@ -39,9 +39,9 @@ User 1 ──── * Cv * ──── * Skill
 
 CRUD complet sur `/users`, `/skills` et `/cvs`. Le code est factorisé dans
 `GenericCrudService` (`src/common/crud`) dont héritent les trois services ;
-`CvService` redéfinit seulement la transformation de `skillIds` (et, sur `master`, de `userId`) en entités.
+`CvService` redéfinit seulement la transformation de `skillIds` en entités.
 
-### Authentification (branche `auth`)
+### Authentification
 
 - `AuthMiddleware` est désactivé (retiré de `AppModule`) ;
 - `User` : `username` (unique), `password` (haché avec bcrypt), `email` (unique), `role` ;
